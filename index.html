@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Paycheck Calculator — 2024 Take-Home Pay Estimator</title>
+    <meta name="description" content="Free DC Paycheck Calculator for 2024. Estimate your Washington D.C. take-home pay after federal taxes, DC state taxes, FICA, and Paid Family Leave.">
+    <meta name="keywords" content="DC paycheck calculator, Washington DC salary calculator, DC take home pay, DC income tax calculator, 2024 DC tax rates">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "DC Paycheck Calculator",
+      "description": "A free online tool to calculate take-home pay in Washington D.C. after federal and state taxes.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+            --accent: #0ea5e9; --accent-hover: #0284c7; --border: #e2e8f0; --radius: 12px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        /* Navigation */
+        nav { background: #fff; border-bottom: 1px solid var(--border); padding: 15px 20px; text-align: center; margin-bottom: 30px; }
+        nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; margin: 0 10px; transition: color 0.2s; }
+        nav a:hover { color: var(--accent); }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 20px 40px; }
+        header { text-align: center; margin-bottom: 30px; }
+        h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 10px; }
+        p.subtitle { color: var(--muted); font-size: 1.1rem; }
+
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 24px; }
+        .grid-inputs { display: grid; gap: 20px; grid-template-columns: 1fr; }
+        @media (min-width: 600px) { .grid-inputs { grid-template-columns: 1fr 1fr; } .full-width { grid-column: span 2; } }
+        
+        .input-group { display: flex; flex-direction: column; }
+        label { font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; color: #334155; }
+        input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+        input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14,165,233,0.15); }
+
+        .results-box { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: var(--radius); padding: 24px; margin-top: 24px; }
+        .result-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #bae6fd; }
+        .result-row:last-child { border-bottom: none; font-size: 1.3rem; font-weight: 800; color: var(--accent-hover); padding-top: 16px; margin-top: 8px; border-top: 2px solid #7dd3fc; }
+        .result-label { color: #0369a1; font-weight: 500; }
+        .result-value { font-weight: 600; }
+
+        .seo-content { margin-top: 40px; color: var(--muted); font-size: 0.95rem; }
+        .seo-content h2 { color: var(--text); font-size: 1.5rem; margin: 32px 0 16px; }
+        .seo-content h3 { color: var(--text); font-size: 1.2rem; margin: 24px 0 12px; }
+        .seo-content p { margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Calculator</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms and Conditions</a>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>DC Paycheck Calculator</h1>
+            <p class="subtitle">Estimate your 2024 Washington D.C. take-home pay</p>
+        </header>
+
+        <div class="card">
+            <div class="grid-inputs">
+                <div class="input-group full-width">
+                    <label for="gross-pay">Gross Pay (per paycheck)</label>
+                    <input type="number" id="gross-pay" placeholder="e.g. 5000" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label for="pay-frequency">Pay Frequency</label>
+                    <select id="pay-frequency">
+                        <option value="12">Monthly (12/yr)</option>
+                        <option value="24">Semi-Monthly (24/yr)</option>
+                        <option value="26" selected>Bi-Weekly (26/yr)</option>
+                        <option value="52">Weekly (52/yr)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="filing-status">Filing Status</label>
+                    <select id="filing-status">
+                        <option value="single" selected>Single</option>
+                        <option value="married">Married Filing Jointly</option>
+                        <option value="hoh">Head of Household</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="results-box">
+                <div class="result-row"><span class="result-label">Gross Pay</span><span class="result-value" id="res-gross">$0.00</span></div>
+                <div class="result-row"><span class="result-label">Federal Tax</span><span class="result-value" id="res-federal">-$0.00</span></div>
+                <div class="result-row"><span class="result-label">DC State Tax</span><span class="result-value" id="res-state">-$0.00</span></div>
+                <div class="result-row"><span class="result-label">FICA</span><span class="result-value" id="res-fica">-$0.00</span></div>
+                <div class="result-row"><span class="result-label">DC PFL</span><span class="result-value" id="res-pfl">-$0.00</span></div>
+                <div class="result-row"><span class="result-label">Net Take-Home Pay</span><span class="result-value" id="res-net">$0.00</span></div>
+            </div>
+        </div>
+
+        <div class="seo-content">
+            <h2>How the DC Paycheck Calculator Works</h2>
+            <p>Calculating your take-home pay in Washington D.C. involves several different deductions. Our tool automatically calculates your estimated net pay by subtracting federal income tax, Washington D.C. state income tax, FICA (Social Security and Medicare), and the DC Paid Family Leave (PFL) tax from your gross wages.</p>
+            <h3>Understanding DC Taxes in 2024</h3>
+            <p>Washington D.C. has a progressive tax system with rates ranging from 4% to 10.75%. DC employees are also subject to a Paid Family Leave (PFL) payroll tax of 0.26%.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const grossPayInput = document.getElementById('gross-pay');
+            const frequencySelect = document.getElementById('pay-frequency');
+            const filingSelect = document.getElementById('filing-status');
+            
+            const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+            const federalBrackets = {
+                single: [{ limit: 11600, rate: 0.10 }, { limit: 47150, rate: 0.12 }, { limit: 100525, rate: 0.22 }, { limit: 191950, rate: 0.24 }, { limit: 243725, rate: 0.32 }, { limit: 609350, rate: 0.35 }, { limit: Infinity, rate: 0.37 }],
+                married: [{ limit: 23200, rate: 0.10 }, { limit: 94300, rate: 0.12 }, { limit: 201050, rate: 0.22 }, { limit: 383900, rate: 0.24 }, { limit: 487450, rate: 0.32 }, { limit: 731200, rate: 0.35 }, { limit: Infinity, rate: 0.37 }],
+                hoh: [{ limit: 16550, rate: 0.10 }, { limit: 63100, rate: 0.12 }, { limit: 100500, rate: 0.22 }, { limit: 191950, rate: 0.24 }, { limit: 243700, rate: 0.32 }, { limit: 609350, rate: 0.35 }, { limit: Infinity, rate: 0.37 }]
+            };
+            const standardDeductions = { single: 14600, married: 29200, hoh: 21900 };
+            const dcBrackets = [{ limit: 10000, rate: 0.04 }, { limit: 40000, rate: 0.06 }, { limit: 60000, rate: 0.065 }, { limit: 250000, rate: 0.085 }, { limit: 500000, rate: 0.0925 }, { limit: 1000000, rate: 0.0975 }, { limit: Infinity, rate: 0.1075 }];
+            const dcStandardDeduction = { single: 13850, married: 27700, hoh: 20750 };
+
+            function calculateTax(income, brackets) {
+                let tax = 0, previousLimit = 0;
+                for (let i = 0; i < brackets.length; i++) {
+                    if (income > previousLimit) {
+                        tax += (Math.min(income, brackets[i].limit) - previousLimit) * brackets[i].rate;
+                    } else break;
+                    previousLimit = brackets[i].limit;
+                }
+                return tax;
+            }
+
+            function updateCalculation() {
+                const gross = parseFloat(grossPayInput.value) || 0;
+                const periods = parseInt(frequencySelect.value);
+                const status = filingSelect.value;
+
+                if (gross === 0) {
+                    document.querySelectorAll('.result-value').forEach(el => el.textContent = fmt.format(0));
+                    return;
+                }
+
+                const annualGross = gross * periods;
+                const ficaAnnual = (Math.min(annualGross, 168600) * 0.062) + (annualGross * 0.0145);
+                const pflAnnual = Math.min(annualGross, 168600) * 0.0026;
+                const fedTaxAnnual = calculateTax(Math.max(0, annualGross - standardDeductions[status]), federalBrackets[status]);
+                const stateTaxAnnual = calculateTax(Math.max(0, annualGross - dcStandardDeduction[status]), dcBrackets);
+
+                document.getElementById('res-gross').textContent = fmt.format(gross);
+                document.getElementById('res-federal').textContent = '-' + fmt.format(fedTaxAnnual / periods);
+                document.getElementById('res-state').textContent = '-' + fmt.format(stateTaxAnnual / periods);
+                document.getElementById('res-fica').textContent = '-' + fmt.format(ficaAnnual / periods);
+                document.getElementById('res-pfl').textContent = '-' + fmt.format(pflAnnual / periods);
+                document.getElementById('res-net').textContent = fmt.format(gross - (fedTaxAnnual/periods) - (stateTaxAnnual/periods) - (ficaAnnual/periods) - (pflAnnual/periods));
+            }
+
+            grossPayInput.addEventListener('input', updateCalculation);
+            frequencySelect.addEventListener('change', updateCalculation);
+            filingSelect.addEventListener('change', updateCalculation);
+            updateCalculation();
+        });
+    </script>
+</body>
+</html>
